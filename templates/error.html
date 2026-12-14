@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ code }} · Arsha Restaurant{% endblock %}
+
+{% block content %}
+<section class="error-card">
+  <span class="error-code">ERROR {{ code }}</span>
+  <h1>{{ code }}</h1>
+  <p class="muted">{{ message }}</p>
+  <a
+    class="primary button-link"
+    href="{{ url_for('home') if session.get('user_id') else url_for('login') }}"
+  >
+    Kembali ke Beranda
+  </a>
+</section>
+{% endblock %}

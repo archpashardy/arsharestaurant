@@ -1,0 +1,27 @@
+services:
+  restaurant-app:
+    build: .
+    image: restaurant-ordering:secure
+    container_name: restaurant-ordering
+    ports:
+      - "5000:5000"
+    env_file:
+      - .env
+    environment:
+      DB_PATH: /data/restaurant.db
+      COOKIE_SECURE: "false" # Set true when served behind HTTPS.
+    volumes:
+      - restaurant_data:/data
+    read_only: true
+    tmpfs:
+      - /tmp:size=16M,noexec,nosuid
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    mem_limit: 512m
+    cpus: 1.0
+
+volumes:
+  restaurant_data:

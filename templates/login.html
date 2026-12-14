@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block title %}Login · Arsha Restaurant{% endblock %}
+
+{% block content %}
+<section class="login-wrap">
+  <div class="login-card">
+    <div class="login-brand" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
+        <path d="M7 2v20" />
+        <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" />
+      </svg>
+    </div>
+
+    <div class="eyebrow">RESTAURANT MANAGEMENT</div>
+    <h1>Welcome back.</h1>
+    <p class="muted">Masuk untuk mengelola reservasi dan pesanan restoran.</p>
+
+    <form method="post" class="stack">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+
+      <label>
+        Username
+        <input
+          name="username"
+          autocomplete="username"
+          placeholder="Masukkan username"
+          required
+          minlength="3"
+          autofocus
+        />
+      </label>
+
+      <label>
+        Password
+        <div class="password-field">
+          <input
+            type="password"
+            name="password"
+            id="login-password"
+            autocomplete="current-password"
+            placeholder="Masukkan password"
+            required
+          />
+          <button
+            type="button"
+            class="password-toggle"
+            data-toggle-password="login-password"
+            aria-label="Tampilkan password"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          </button>
+        </div>
+      </label>
+
+      <button class="primary" type="submit">Masuk ke Dashboard</button>
+    </form>
+
+    <p class="tiny">Akses dibatasi sesuai role akun Anda.</p>
+  </div>
+</section>
+{% endblock %}
